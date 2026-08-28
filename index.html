@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Formulaire de candidature en ligne">
+  <title>Candidature en ligne</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page-shell">
+    <section class="intro-panel" aria-labelledby="page-title">
+      <div class="brand-mark">FORM<span>+</span></div>
+      <div class="intro-copy">
+        <p class="eyebrow">Admissions 2026 · 01 / 03</p>
+        <h1 id="page-title">Votre prochaine<br><em>étape commence ici.</em></h1>
+        <p class="intro-text">Complétez votre profil en quelques minutes pour démarrer votre candidature.</p>
+      </div>
+      <div class="progress-wrap" aria-label="Progression de la candidature">
+        <div class="progress-label"><span>Profil candidat</span><strong>33%</strong></div>
+        <div class="progress-track"><span></span></div>
+      </div>
+      <p class="intro-note">Vos informations restent confidentielles<br>et servent uniquement à votre dossier.</p>
+    </section>
+
+    <section class="form-panel" aria-label="Formulaire de candidature">
+      <div class="form-heading">
+        <div>
+          <p class="step-label">Étape 01 <span>/ 03</span></p>
+          <h2>Parlez-nous de vous</h2>
+          <p>Les champs marqués d’un astérisque sont obligatoires.</p>
+        </div>
+        <div class="step-icon" aria-hidden="true">01</div>
+      </div>
+
+      <form id="application-form" novalidate>
+        <div class="form-grid">
+          <label class="field">
+            <span>Prénom <b>*</b></span>
+            <input type="text" name="firstName" placeholder="Ex. Aline" autocomplete="given-name" required>
+          </label>
+          <label class="field">
+            <span>Nom <b>*</b></span>
+            <input type="text" name="lastName" placeholder="Ex. Ndayizeye" autocomplete="family-name" required>
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Adresse e-mail <b>*</b></span>
+          <input type="email" name="email" placeholder="vous@exemple.com" autocomplete="email" required>
+        </label>
+
+        <div class="form-grid">
+          <label class="field">
+            <span>Pays de résidence <b>*</b></span>
+            <select id="country" name="country" required>
+              <option value="">Sélectionnez un pays</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Université souhaitée <b>*</b></span>
+            <select id="university" name="university" required disabled>
+              <option value="">Choisissez d’abord un pays</option>
+            </select>
+            <small id="university-status" class="field-hint">La liste se mettra à jour selon votre pays.</small>
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Programme d’études <b>*</b></span>
+          <select name="program" required>
+            <option value="">Sélectionnez un programme</option>
+            <option>Licence / Bachelor</option>
+            <option>Master</option>
+            <option>Doctorat</option>
+            <option>Formation professionnelle</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Parlez-nous brièvement de votre projet</span>
+          <textarea name="message" rows="3" placeholder="Votre parcours, vos objectifs..."></textarea>
+        </label>
+
+        <div class="form-footer">
+          <p class="required-note"><b>*</b> Champs obligatoires</p>
+          <button type="submit">Continuer <span aria-hidden="true">→</span></button>
+        </div>
+        <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+      </form>
+
+      <section id="candidate-preview" class="candidate-preview" aria-labelledby="candidate-preview-title" hidden>
+        <div class="preview-heading">
+          <div>
+            <p class="step-label">Candidat enregistré</p>
+            <h3 id="candidate-preview-title">Votre dossier étudiant</h3>
+          </div>
+          <span class="preview-check" aria-hidden="true">✓</span>
+        </div>
+        <dl>
+          <div><dt>Étudiant</dt><dd id="preview-name"></dd></div>
+          <div><dt>Pays</dt><dd id="preview-country"></dd></div>
+          <div><dt>Université</dt><dd id="preview-university"></dd></div>
+          <div><dt>Programme</dt><dd id="preview-program"></dd></div>
+        </dl>
+      </section>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
